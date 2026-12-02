@@ -135,7 +135,7 @@ Registre os caminhos do arquivo de teste e do package.json e o comando definido 
 
 Preveja se o commit que cria esse YAML na main inicia o pipeline. Qual evento e qual filtro do arquivo justificam sua resposta?
 
-Resposta
+Resposta ->  Sim. O commit que cria o arquivo YAML na branch main inicia o pipeline automaticamente, pois o workflow está configurado para executar no evento push, com o filtro branches: [main]. Isso significa que sempre que uma alteração for enviada para a branch main, o GitHub Actions iniciará a execução.
 
 Observação após a execução
 
@@ -143,7 +143,7 @@ Observação após a execução
 
 Qual é a vantagem de registrar o workflow no mesmo histórico do código da aplicação?
 
-Resposta
+Resposta -> A vantagem é manter o histórico das alterações do código e da automação no mesmo lugar. Assim, conseguimos identificar quem modificou o workflow, quando a mudança aconteceu e qual versão das configurações estava sendo utilizada em cada execução.
 
 Observação após a execução
 
@@ -157,7 +157,8 @@ Registre o caminho do YAML e o identificador do commit que o criou.
 
 Por que configuramos a versão do Node.js no runner? No trecho, o que significam v7 e 24?
 
-Resposta
+Resposta -> Configuramos a versão do Node.js para garantir que os testes sejam executados em um ambiente padronizado, evitando diferenças entre versões que possam causar erros. O v7 representa a versão principal da Action actions/setup-node, enquanto o 24 representa a versão do Node.js utilizada para executar os testes.
+
 
 Observação após a execução
 
@@ -165,7 +166,7 @@ Observação após a execução
 
 Que dados do log você registraria para comprovar que esta revisão foi verificada? Indique também a diferença entre uses e run.
 
-Resposta
+Resposta -> Eu registraria o nome da branch, o identificador do commit, o evento que iniciou a execução, a versão do Node.js e o resultado dos testes, incluindo quantidade de testes executados, aprovados e reprovados. A diferença é que uses chama uma Action pronta do GitHub, enquanto run executa um comando diretamente no terminal do runner.
 
 Observação após a execução
 
@@ -179,7 +180,7 @@ Cole os links da execução automática e da manual e o resumo real dos testes. 
 
 Antes de executar, quais dos cinco casos você prevê que falharão ao dobrar o ponto por acerto? Justifique.
 
-Resposta
+Resposta -> Prevejo que os testes que possuem pontuação maior que zero irão falhar, pois a alteração de pontos += 1 para pontos += 2 dobra a quantidade de pontos por acerto. O teste de nenhuma resposta correta deve continuar passando, pois o resultado esperado e o recebido continuam sendo zero.
 
 Observação após a execução
 
@@ -187,7 +188,7 @@ Observação após a execução
 
 Por que reexecutar a execução defeituosa não substitui fazer o commit da correção? Use os identificadores das execuções na explicação.
 
-Resposta
+Resposta -> Reexecutar a execução defeituosa apenas testa novamente o mesmo commit, sem modificar o código que causou o problema. Para corrigir, é necessário restaurar a regra original e criar um novo commit. Assim, a execução com erro continua registrada no histórico, enquanto uma nova execução verifica a versão corrigida.
 
 Observação após a execução
 
@@ -201,7 +202,7 @@ Registre links das execuções com erro e corrigida. Copie esperado e recebido d
 
 O que needs: testes exige antes de permitir o job publicar neste workflow? Por que o nome usado é testes?
 
-Resposta
+Resposta -> O needs: testes exige que o job de testes seja concluído com sucesso antes de permitir a publicação do site. O nome testes é utilizado porque corresponde ao identificador do job definido anteriormente no workflow. Dessa forma, se algum teste falhar, o job publicar será ignorado.
 
 Observação após a execução
 
@@ -209,7 +210,7 @@ Observação após a execução
 
 Como a publicação automática deste exercício caracteriza implantação contínua? Como seria uma liberação com decisão humana após os testes?
 
-Resposta
+Resposta -> Caracteriza implantação contínua porque, após a aprovação dos testes, o próprio GitHub Actions realiza a publicação automaticamente, sem precisar de uma intervenção humana. Se existisse uma decisão humana, seria necessário adicionar uma etapa de aprovação manual após os testes e antes da publicação.
 
 Observação após a execução
 
@@ -223,7 +224,7 @@ Registre o commit que alterou o workflow e copie a linha que conecta os jobs.
 
 O que o path ./site seleciona para o artefato de publicação? Por que precisamos conferir esse caminho?
 
-Resposta
+Resposta -> O path: ./site seleciona a pasta site localizada na raiz do repositório, que contém os arquivos necessários para o funcionamento da página, como HTML, CSS e JavaScript. Precisamos conferir esse caminho para garantir que o artefato contenha os arquivos corretos e que o site seja publicado com seu conteúdo completo.
 
 Observação após a execução
 
@@ -231,7 +232,7 @@ Observação após a execução
 
 Que evidências ligam a alteração do título à versão que está no endereço publicado?
 
-Resposta
+Resposta ->  As evidências são o commit que alterou o título no arquivo site/index.html, o histórico da alteração mostrando a nova versão do texto, a execução do GitHub Actions relacionada ao commit e a confirmação de que o novo título aparece no endereço publicado. Isso comprova que a alteração passou pelo pipeline e chegou ao site.
 
 Observação após a execução
 
@@ -245,7 +246,7 @@ Registre o endereço do site, o commit do novo título e o link da execução qu
 
 A execução com falha retirou o site do ar? Explique o que você observou no endereço publicado e no job publicar.
 
-Resposta
+Resposta -> Não. A execução com falha não retirou o site do ar, pois o job publicar foi marcado como skipped devido à reprovação dos testes. Dessa forma, a versão anterior continuou disponível no endereço publicado, mantendo a pontuação correta de um ponto por acerto.
 
 Observação após a execução
 
@@ -253,7 +254,7 @@ Observação após a execução
 
 Como a mesma evidência demonstra integração contínua e controle da implantação? Identifique cada parte do processo.
 
-Resposta
+Resposta -> A integração contínua é demonstrada pela execução automática dos testes sempre que uma alteração é enviada ao repositório. Já o controle da implantação é demonstrado pela dependência entre os jobs, pois a publicação só acontece quando os testes são aprovados. Quando houve erro, a publicação foi bloqueada; depois da correção, os testes passaram e o site foi publicado novamente.
 
 Observação após a execução
 
